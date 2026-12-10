@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>hitl</AssemblyName>
+    <RootNamespace>HitlWorkflow.Cli</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\HitlWorkflow\HitlWorkflow.csproj" />
+  </ItemGroup>
+
+</Project>

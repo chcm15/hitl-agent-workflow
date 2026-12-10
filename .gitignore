@@ -1,0 +1,34 @@
+# Build output
+bin/
+obj/
+artifacts/
+publish/
+
+# Runtime output (SQLite event store and drafts)
+out/
+*.db
+*.db-shm
+*.db-wal
+
+# Test results and coverage
+TestResults/
+coverage/
+*.trx
+
+# IDE and editor files
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local secrets and environment files (never commit)
+.env
+.env.*
+!.env.example

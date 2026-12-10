@@ -1,0 +1,66 @@
+{
+  "id": "comunicado-associados",
+  "description": "Prepara um comunicado para os associados de um clube de leitura fictício e salva como rascunho.",
+  "parameters": ["tema"],
+  "steps": [
+    {
+      "id": "pesquisar",
+      "agent": "pesquisador",
+      "input": { "tema": "params.tema" },
+      "output": {
+        "required": ["fatos", "fontes"],
+        "properties": {
+          "fatos": { "type": "array" },
+          "fontes": { "type": "array" }
+        }
+      },
+      "requiresApproval": false,
+      "timeoutSeconds": 10
+    },
+    {
+      "id": "redigir",
+      "agent": "redator",
+      "input": { "tema": "params.tema", "fatos": "steps.pesquisar.fatos" },
+      "output": {
+        "required": ["titulo", "corpo"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "corpo": { "type": "string" }
+        }
+      },
+      "requiresApproval": true,
+      "timeoutSeconds": 60,
+      "prompt": "Você redige comunicados curtos e cordiais para os associados de um clube de leitura. Use só os fatos recebidos, sem inventar datas, valores ou nomes. Devolva JSON com os campos titulo e corpo."
+    },
+    {
+      "id": "revisar-tom",
+      "agent": "revisor-tom",
+      "input": { "titulo": "steps.redigir.titulo", "corpo": "steps.redigir.corpo" },
+      "output": {
+        "required": ["titulo", "corpo", "ajustes"],
+        "properties": {
+          "titulo": { "type": "string" },
+          "corpo": { "type": "string" },
+          "ajustes": { "type": "array" }
+        }
+      },
+      "requiresApproval": true,
+      "timeoutSeconds": 60,
+      "prompt": "Você revisa o tom de comunicados: cordial, direto, sem caixa alta nem pontuação exagerada, sem mudar os fatos. Devolva JSON com os campos titulo, corpo e ajustes (lista do que mudou)."
+    },
+    {
+      "id": "publicar",
+      "agent": "publicador",
+      "input": { "titulo": "steps.revisar-tom.titulo", "corpo": "steps.revisar-tom.corpo" },
+      "output": {
+        "required": ["status", "caminho"],
+        "properties": {
+          "status": { "type": "string", "const": "rascunho" },
+          "caminho": { "type": "string" }
+        }
+      },
+      "requiresApproval": false,
+      "timeoutSeconds": 10
+    }
+  ]
+}

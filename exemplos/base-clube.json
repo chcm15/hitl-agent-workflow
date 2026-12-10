@@ -1,0 +1,35 @@
+{
+  "clube": "Clube de Leitura da Praça (fictício)",
+  "fatos": [
+    {
+      "id": "fato-01",
+      "temas": ["encontro-de-dezembro"],
+      "texto": "O encontro de dezembro será no sábado, dia 14, às 16h, na sala 2 do centro comunitário."
+    },
+    {
+      "id": "fato-02",
+      "temas": ["encontro-de-dezembro"],
+      "texto": "O livro em debate é \"O Farol de Papel\", romance fictício criado para este exemplo."
+    },
+    {
+      "id": "fato-03",
+      "temas": ["encontro-de-dezembro", "troca-de-livros"],
+      "texto": "Cada associado pode trazer até dois livros para a mesa de trocas."
+    },
+    {
+      "id": "fato-04",
+      "temas": ["anuidade"],
+      "texto": "A anuidade de 2027 é de R$ 48,00 (valor fictício) e vence em 31 de março."
+    },
+    {
+      "id": "fato-05",
+      "temas": ["anuidade"],
+      "texto": "Associados que entram no clube depois de julho pagam metade da anuidade."
+    },
+    {
+      "id": "fato-06",
+      "temas": ["troca-de-livros"],
+      "texto": "Livros que sobrarem da troca vão para a estante de doação da biblioteca do bairro."
+    }
+  ]
+}
